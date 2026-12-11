@@ -1,0 +1,668 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TRUSTMART Users</title><style>
+:root{--ink:#14181f;--muted:#667085;--line:#e6e8ec;--soft:#f7f8fa;--accent:#1f5eff;--shadow:0 1px 2px #1018280a,0 4px 14px #1018280a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--soft);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body.on-start{background:#fff}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.app{max-width:880px;margin:auto;padding:24px 16px 40px}
+.brand{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1.6px;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.on-start .brand{display:none}
+h1{font-size:26px;line-height:1.2;letter-spacing:-.4px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px}
+.page{display:none}.page.on{display:block}
+
+/* First screen */
+#start.on{display:grid;place-items:center;min-height:calc(100vh - 64px);min-height:calc(100dvh - 64px)}
+.start-card{width:148px;height:100px;border:1px solid var(--line);border-radius:20px;background:#fff;box-shadow:var(--shadow);font-size:17px;font-weight:600;transition:box-shadow .15s,transform .15s}
+.start-card:hover{box-shadow:0 10px 26px #10182817;transform:translateY(-2px)}
+.start-card:active{transform:scale(.98)}
+
+/* Navigation */
+.back{display:none;margin-bottom:18px;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;font-weight:600;box-shadow:var(--shadow)}
+.back:hover{background:var(--soft)}
+
+/* Categories */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cat{min-height:124px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:left;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s,transform .15s}
+.cat:hover{border-color:#c5d3ff;box-shadow:0 10px 24px #10182814;transform:translateY(-2px)}
+.cat b{font-size:13px}.cat strong{font-size:30px;line-height:1;letter-spacing:-1px}.cat small{color:var(--muted);font-size:12px}
+
+/* Directory */
+.tools{display:flex;gap:10px;margin:20px 0 14px}
+.search,.sort{min-height:44px;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:16px}
+.search{flex:1;min-width:0;padding:0 14px}
+.sort{flex:0 0 auto;padding:0 10px}
+.user{border:1px solid var(--line);border-radius:14px;background:#fff;margin:9px 0;overflow:hidden;box-shadow:var(--shadow)}
+.userhead{width:100%;display:flex;align-items:center;gap:12px;padding:13px 14px;border:0;background:#fff;text-align:left}
+.userhead:hover{background:#f5f7ff}
+.userhead>span:last-child{color:var(--muted);font-size:20px}
+.avatar{width:44px;height:44px;flex:none;border-radius:50%;background:#eaf0ff;display:grid;place-items:center;color:#2448a8;font-weight:700}
+.username{font-weight:600;flex:1;min-width:0;overflow-wrap:anywhere}
+.empty{padding:32px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px;background:#fff}
+
+/* User details */
+#profile{position:relative}
+.profile-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.more{width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:11px;background:#fff;font-size:22px;box-shadow:var(--shadow)}
+.menu{display:none;position:absolute;right:0;top:46px;z-index:5;min-width:170px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px #1018281f;flex-direction:column;gap:2px}
+.menu.open{display:flex}
+.menu button{width:100%;white-space:nowrap;padding:11px 12px;border:0;border-radius:8px;background:#fff;text-align:left;font-size:13px}
+.menu button:hover{background:var(--soft)}
+.profilehead{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow);margin-bottom:12px}
+.profilehead>div{min-width:0}.profilehead b{font-size:17px}
+.profilehead .avatar{width:58px;height:58px;font-size:17px}
+.email{color:var(--muted);overflow-wrap:anywhere}
+.panel{border:1px solid var(--line);border-radius:16px;background:#fff;box-shadow:var(--shadow);padding:16px;margin:12px 0}
+.panel h2{font-size:15px;margin:0 0 8px}
+.info{color:var(--muted);padding:9px 0;border-top:1px solid #f0f1f3;overflow-wrap:anywhere}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.actions button{min-height:52px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:#fff;text-align:left;font-size:12px;font-weight:600}
+.actions button:hover{border-color:#c5d3ff;background:#f5f7ff}
+
+/* Colour and polish */
+:root{--ink:#101c3d;--accent:#2f5bea;--soft:#f3f5fc;--navy:#14225a}
+.c-all{--c:#2f5bea;--t:#ebf0ff}.c-active{--c:#0b8a5c;--t:#e4f7ef}.c-warned{--c:#a96800;--t:#fff3d9}.c-suspended{--c:#7443d6;--t:#f1ebfd}.c-banned{--c:#d12f45;--t:#fdebee}
+.brand{display:flex;align-items:center;gap:10px;padding:14px 16px;margin-bottom:20px;border:0;border-radius:16px;background:linear-gradient(120deg,var(--navy),var(--accent));color:#fff;box-shadow:0 10px 24px #2f5bea33}
+.brand::before{content:"T";display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#fff;color:var(--accent);font-size:15px;letter-spacing:0}
+.on-start .brand{display:none}
+.start-card{border-color:#dbe3ff;border-top:4px solid var(--accent);color:var(--navy);box-shadow:0 12px 30px #2f5bea1f}
+.back{width:40px;height:40px;padding:0;place-items:center;border:0;border-radius:50%;background:var(--accent);color:#fff;box-shadow:0 6px 16px #2f5bea4d}
+.back:hover{background:#2348c4}
+.back svg{width:20px;height:20px}
+.cat{position:relative;overflow:hidden;border-color:transparent;background:var(--t);box-shadow:none}
+.cat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.cat:hover{border-color:var(--c);box-shadow:0 10px 24px #101c3d17}
+.cat strong{color:var(--c)}.cat small{color:var(--c);font-weight:600}
+.cat.c-all{grid-column:1/-1;background:linear-gradient(120deg,#2f5bea,#4b3fd6);color:#fff}
+.cat.c-all::before{display:none}.cat.c-all strong,.cat.c-all small{color:#fff}
+.tools{gap:8px;align-items:center}
+.search{height:40px;min-height:40px}
+.sort{height:40px;min-height:40px;width:132px;padding:0 24px 0 10px;font-size:12px;font-weight:600;color:var(--accent);border-color:#dbe3ff;appearance:none;-webkit-appearance:none;background:#ebf0ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%232f5bea' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 10px center}
+.avatar{background:var(--t,#ebf0ff);color:var(--c,#2f5bea)}
+.userhead>span:last-child{color:var(--accent)}
+.profilehead{border-top:4px solid var(--c)}
+.panel h2{color:var(--accent)}
+.actions button{background:#f3f6ff;border-color:#e0e7ff;color:var(--navy)}
+.actions button:hover{background:#e6edff;border-color:var(--accent)}
+.more{color:var(--accent);border-color:#dbe3ff}
+.menu button{font-weight:600}
+.menu button:nth-child(1){color:#a96800}.menu button:nth-child(2){color:#7443d6}.menu button:nth-child(3){color:#d12f45}
+/* User record pages */
+.demo{display:inline-block;margin:0 0 14px;padding:4px 10px;border-radius:99px;background:#fff3d9;color:#8a5600;font-size:11px;font-weight:700;letter-spacing:.4px}
+.row{width:100%;display:flex;align-items:center;gap:12px;margin:9px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fff;text-align:left;box-shadow:var(--shadow)}
+.row:hover{border-color:var(--accent);background:#f5f7ff}
+.row>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.row b,.row small{display:block}.row small{color:var(--muted);font-size:12px;margin-top:3px}
+.chev{color:var(--accent);font-size:20px}
+.tag{flex:none;padding:4px 9px;border-radius:99px;background:#ebf0ff;color:#2448a8;font-size:11px;font-weight:700}
+.panel .row{box-shadow:none}
+.panel .empty{padding:16px}
+.nav2{display:grid;gap:12px}.nav2 .row{margin:0;padding:22px 18px}
+.shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.shots figure{margin:0}.shots img{display:block;width:100%;border-radius:11px;border:1px solid var(--line)}
+.shots figcaption{margin-top:5px;color:var(--muted);font-size:12px}
+.text{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}
+.form label{display:block;margin:0 0 14px;font-weight:600}
+.form input,.form select,.form textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid #d5dbea;border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:16px;font-weight:400}
+.form textarea{min-height:100px;resize:vertical}
+.error{color:#d12f45;margin:0 0 12px;font-weight:600}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.btn{flex:1 1 140px;min-height:44px;padding:10px 16px;border:1px solid var(--accent);border-radius:11px;background:var(--accent);color:#fff;font-weight:700}
+.btn.ghost{background:#fff;color:var(--accent)}
+.notice{padding:14px 16px;border-radius:13px;background:#fff3d9;color:#6f4500;margin:0 0 12px}
+/* Firebase connection */
+[hidden]{display:none!important}
+.avatar{position:relative;overflow:hidden}
+.profilehead>div{overflow-wrap:anywhere}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fff}
+.conn-msg{margin:0 0 12px;overflow-wrap:anywhere}
+.signout{margin-top:18px}.signout button{padding:9px 14px;border:1px solid #dbe3ff;border-radius:10px;background:#fff;color:var(--accent);font-weight:600}
+.account{margin:0 0 8px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.actions a{display:flex;align-items:center;min-height:52px;padding:10px 12px;border:1px solid #e0e7ff;border-radius:11px;background:#f3f6ff;color:var(--navy);font-size:12px;font-weight:600;text-decoration:none}
+.actions a:hover{background:#e6edff;border-color:var(--accent)}
+@media(min-width:650px){.nav2{grid-template-columns:1fr 1fr}.cat.c-all{grid-column:auto}.app{padding:34px 28px 56px}.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.actions{grid-template-columns:repeat(4,minmax(0,1fr))}h1{font-size:30px}}
+/* Listings */
+#start.on{grid-template-columns:minmax(0,1fr)}
+.start-grid{display:flex;justify-content:center;gap:12px;width:100%}
+.start-grid .start-card{flex:0 1 148px}
+.ls-note{color:var(--muted);font-size:12px;margin:14px 0 0}
+.ls-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.ls-chip{padding:7px 14px;border:1px solid #dbe3ff;border-radius:99px;background:#fff;color:var(--muted);font-size:12px;font-weight:600}
+.ls-chip.on{background:#ebf0ff;border-color:var(--accent);color:var(--accent)}
+.ls-row>.ls-thumb:first-child{flex:none;width:64px;height:64px;border-radius:11px;background:#ebf0ff;display:grid;place-items:center;font-size:28px}
+.ls-row>.ls-body{flex:1;min-width:0;overflow-wrap:anywhere}
+.ls-row small b{display:inline;color:var(--ink)}
+.ls-live{background:#e4f7ef;color:#0b7a51}.ls-warned,.ls-pending{background:#fff3d9;color:#8a5600}.ls-suspended{background:#f1ebfd;color:#6535c4}.ls-deleted,.ls-rejected{background:#fdebee;color:#b3243a}
+.ls-top{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ls-top h2{margin-bottom:6px}.ls-price{font-weight:700;font-size:17px;margin:8px 0 4px}
+.ls-muted{color:var(--muted);margin:0 0 10px;overflow-wrap:anywhere}
+.ls-hero{min-height:160px;border-radius:12px;background:#ebf0ff;display:grid;place-items:center;align-content:center;font-size:44px;text-align:center;padding:12px}
+.ls-hero small{display:block;font-size:12px;color:var(--muted)}
+.ls-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.ls-tile{padding:10px 12px;border-radius:11px;background:var(--soft);overflow-wrap:anywhere}
+.ls-tile small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}.ls-tile b{font-size:13px}
+.ls-owner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;overflow-wrap:anywhere}
+.ls-link{border:0;background:none;padding:6px 0;color:var(--accent);font-weight:700;font-size:13px}
+.panel .ls-sub{font-size:13px;font-weight:700;margin:14px 0 8px}
+.ls-media{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.ls-shot{min-height:108px;border:1px solid var(--line);border-radius:11px;background:#ebf0ff;color:#2448a8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px;font-size:11px;font-weight:700}
+.ls-shot span{font-size:24px}.ls-shot.video{background:var(--navy);color:#fff}
+.ls-media>.empty{grid-column:1/-1;padding:14px;font-size:12px}
+.ls-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.panel .ls-head h2{margin:0}
+.ls-num{width:26px;height:26px;flex:none;border-radius:8px;background:#ebf0ff;color:var(--accent);display:grid;place-items:center;font-size:12px;font-weight:700}
+.ls-line{display:grid;grid-template-columns:minmax(110px,.7fr) minmax(0,1.5fr);gap:12px;padding:10px 0;border-top:1px solid #f0f1f3;overflow-wrap:anywhere}
+.ls-line span{color:var(--muted);font-size:12px}.ls-line b{font-size:13px}
+.ls-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn.ls-amber{background:#a96800;border-color:#a96800}.btn.ls-purple{background:#7443d6;border-color:#7443d6}.btn.ls-red{background:#d12f45;border-color:#d12f45}
+.notice.ls-bad{background:#fdebee;color:#8f1d30}.notice.ls-good{background:#e4f7ef;color:#0b6343}
+.panel>.notice{margin:12px 0 0}
+.ls-shot.pic{padding:0;overflow:hidden}.ls-shot.pic img{display:block;width:100%;height:100%;min-height:108px;object-fit:cover}
+.ls-thumb img{width:100%;height:100%;object-fit:cover;border-radius:11px}
+.ls-video{display:block;width:100%;max-height:360px;border-radius:11px;background:var(--navy)}
+.ls-modal{position:fixed;inset:0;z-index:20;background:#101c3d80;display:flex;align-items:center;justify-content:center;padding:18px}
+.ls-modal .panel{width:min(440px,100%);max-height:90vh;overflow:auto;margin:0}
+@media(max-width:600px){.ls-top{grid-template-columns:1fr}}
+@media(max-width:480px){.ls-line{grid-template-columns:1fr;gap:3px}.ls-row>.ls-thumb:first-child{width:48px;height:48px;font-size:22px}.ls-row .chev{display:none}.ls-media{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><main class="app"><div class="brand">TRUSTMART · ADMIN</div><button id="back" class="back" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+<section id="login" class="page on"><h1>Admin sign-in</h1><p class="sub">Sign in with an administrator account to continue.</p><div id="conn" class="panel" role="status"><p id="connMsg" class="conn-msg">Initializing Firebase…</p><noscript><p>JavaScript is turned off, so the dashboard cannot connect.</p></noscript><form id="loginForm" class="form" hidden novalidate><label>Admin email<input name="email" type="email" autocomplete="username"></label><label>Password<input name="password" type="password" autocomplete="current-password"></label><div class="btns"><button class="btn">Sign in</button><button type="button" id="googleBtn" class="btn ghost">Sign in with Google</button></div></form><div id="retry" class="btns" hidden><button type="button" class="btn">Try again</button></div></div></section>
+<section id="start" class="page"><div class="start-grid"><button id="enter" class="start-card">Users</button><button id="enterListings" class="start-card">Listings</button></div></section>
+<section id="home" class="page"><h1>Users</h1><p class="sub">Choose a category.</p><div id="cats" class="cards" hidden></div><div id="signout" class="signout" hidden><p id="account" class="account"></p><button type="button">Sign out</button></div></section>
+<section id="directory" class="page"><h1 id="heading"></h1><p class="sub">Search and filter users.</p><div class="tools"><input id="search" class="search" placeholder="Search users…"><select id="sort" class="sort"><option value="recent">Recently added</option><option value="oldest">Oldest first</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option></select></div><div id="list"></div></section>
+<section id="profile" class="page"><div class="profile-head"><div><h1>User Details</h1><p class="sub">Selected user information and sections.</p></div><button id="more" class="more" aria-label="Account options">⋮</button></div><div id="menu" class="menu"><button data-form="warn">Warn User</button><button data-form="suspend">Suspend User</button><button data-form="ban">Ban User</button></div><div id="profileContent"></div></section><section id="view" class="page"></section>
+<section id="lsHome" class="page"><h1>Listings</h1><p class="sub">Manage live listings and review pending listings.</p><span class="demo">LIVE AND RESTRICTED ARE DEMO DATA</span><div class="cards">
+<button class="cat c-all" data-ls-open="live"><b>Live Listings</b><strong data-ls-count="live"></strong><small>View listings currently online</small></button>
+<button class="cat c-warned" data-ls-open="pending"><b>Pending Listings</b><strong data-ls-count="pending"></strong><small>Waiting for review</small></button>
+<button class="cat c-banned" data-ls-open="restricted"><b>Restricted Listings</b><strong data-ls-count="restricted"></strong><small>Warned, suspended and deleted</small></button>
+</div><p class="ls-note">Pending shows real submissions. Live and Restricted still use sample records.</p></section>
+<section id="lsRestricted" class="page"><h1>Restricted Listings</h1><p class="sub">Choose a status to view its listings.</p><span class="demo">DEMO DATA · NOT CONNECTED YET</span><div class="cards">
+<button class="cat c-warned" data-ls-open="warned"><b>Warned Listings</b><strong data-ls-count="warned"></strong><small>Owners have received a warning</small></button>
+<button class="cat c-suspended" data-ls-open="suspended"><b>Suspended Listings</b><strong data-ls-count="suspended"></strong><small>Currently suspended</small></button>
+<button class="cat c-banned" data-ls-open="deleted"><b>Deleted Listings</b><strong data-ls-count="deleted"></strong><small>Available for recovery</small></button>
+</div></section>
+<section id="lsDirectory" class="page"><h1 id="lsHeading"></h1><p id="lsSubtitle" class="sub"></p><span class="demo">DEMO DATA · NOT CONNECTED YET</span><div class="tools"><input id="lsSearch" class="search" placeholder="Search title, owner or ID…" aria-label="Search listings"></div><div id="lsChips" class="ls-chips"><button class="ls-chip" data-ls-filter="all">All</button><button class="ls-chip" data-ls-filter="live">Live</button><button class="ls-chip" data-ls-filter="warned">Warned</button><button class="ls-chip" data-ls-filter="suspended">Suspended</button></div><div id="lsList"></div></section>
+<section id="lsDetail" class="page"><h1>Listing Details</h1><p class="sub">Account listing information, seller and review controls.</p><span class="demo">DEMO DATA · NOT CONNECTED YET</span><div id="lsContent"></div></section>
+<section id="lsNotices" class="page"><h1>User Notification Preview</h1><p class="sub">Moderation notices the affected users would see.</p><span class="demo">DEMO DATA · NOT CONNECTED YET</span><div id="lsFeed"></div></section>
+<div id="lsModal" class="ls-modal" hidden><div class="panel" role="dialog" aria-modal="true" aria-labelledby="lsModalTitle"><h2 id="lsModalTitle"></h2><p id="lsModalIntro" class="ls-muted"></p><form id="lsForm" class="form"><label>Reason<textarea id="lsReason" maxlength="1000"></textarea></label><label id="lsDurationWrap">Suspension duration<select id="lsDuration"><option value="">Choose duration</option><option>24 hours</option><option>3 days</option><option>7 days</option><option>30 days</option></select></label><div class="btns"><button type="button" id="lsCancel" class="btn ghost">Cancel</button><button id="lsConfirm" class="btn"></button></div></form></div></div>
+</main>
+<script>
+/* Address of the main TRUSTMART app. Change this if the app moves. */
+const MAIN_APP_URL="https://dearl01.github.io/TRUSTMART-/";
+const profileUrl=id=>MAIN_APP_URL+"?profile="+encodeURIComponent(id);
+let users=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const day=ms=>ms?new Date(ms).toLocaleDateString("en-CA"):"Not recorded";
+const avatar=u=>`<span class="avatar">${esc(u.i)}${u.p?`<img src="${esc(u.p)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:""}</span>`;
+const cats=[["all","All Users"],["active","Active Users"],["warned","Warned Users"],["suspended","Suspended Users"],["banned","Banned Users"]];let cat="all",selected=null,returnPage="directory";const pages=["login","start","home","directory","profile","view"];
+function show(id){document.getElementById("menu").classList.remove("open");pages.forEach(x=>document.getElementById(x).classList.toggle("on",x===id));document.body.classList.toggle("on-start",id==="start");document.getElementById("back").style.display=id==="start"||id==="login"?"none":"grid";window.scrollTo(0,0)}
+document.getElementById("enter").onclick=()=>show("home");
+function renderCats(){document.getElementById("cats").innerHTML=cats.map(([k,v])=>`<button class="cat c-${k}" data-cat="${k}"><b>${v}</b><strong>${k==="all"?users.length:users.filter(u=>u.s===k).length}</strong><small>View ${v.toLowerCase()}</small></button>`).join("")}
+document.getElementById("cats").onclick=e=>{let b=e.target.closest("[data-cat]");if(!b)return;cat=b.dataset.cat;document.getElementById("heading").textContent=cats.find(x=>x[0]===cat)[1];document.getElementById("search").value="";document.getElementById("sort").value="recent";render();show("directory")};
+document.getElementById("back").onclick=()=>show(document.getElementById("profile").classList.contains("on")?returnPage:"home");
+function render(){let q=document.getElementById("search").value.toLowerCase(),s=document.getElementById("sort").value,a=users.filter(u=>(cat==="all"||u.s===cat)&&(u.n.toLowerCase().includes(q)||u.e.toLowerCase().includes(q)));a.sort((x,y)=>s==="az"?x.n.localeCompare(y.n):s==="za"?y.n.localeCompare(x.n):s==="oldest"?x.d-y.d:y.d-x.d);document.getElementById("list").innerHTML=a.length?a.map(u=>`<article class="user c-${u.c}"><button class="userhead" data-user="${esc(u.id)}">${avatar(u)}<span class="username">${esc(u.n)}</span><span>›</span></button></article>`).join(""):'<div class="empty">No users found.</div>'}
+function renderProfile(){document.getElementById("profileContent").innerHTML=`<div class="profilehead c-${selected.c}">${avatar(selected)}<div><b>${esc(selected.n)}</b><div class="email">${esc(selected.e||"No email recorded")}</div></div></div><div class="panel"><h2>Personal information</h2>${info([["Full name",selected.n],["Username",selected.username||"Not set"],["Email",selected.e||"Not recorded"],["User ID",selected.id],["Status",selected.s||"Not set"],["Registered",day(selected.d)],["Sign-in method",selected.provider||"Not recorded"],["Country",selected.country||"Not provided"],["Terms accepted",selected.terms?day(selected.terms):"Not recorded"]])}</div><div class="panel"><h2>User activity</h2><div class="actions"><a href="${profileUrl(selected.id)}" target="_blank" rel="noopener noreferrer">View User Profile</a><button data-go="txList">Transaction History</button><button data-go="dspList">Transaction Disputes</button><button data-go="reports">User Reports</button></div></div>${panel("Moderation History",list([],"Not connected yet. Past warnings, suspensions and bans cannot be shown."))}`}
+document.getElementById("list").onclick=e=>{let n=e.target.closest("[data-user]");if(!n)return;selected=users.find(u=>u.id===n.dataset.user);if(!selected)return;returnPage="directory";renderProfile();show("profile");document.getElementById("more").onclick=()=>document.getElementById("menu").classList.toggle("open")};
+/* Called by the Firebase script. null = not connected, so no counts are shown. */
+function setUsers(next){users=next||[];document.getElementById("cats").hidden=!next;
+if(next)renderCats();else{document.getElementById("cats").innerHTML="";document.getElementById("list").innerHTML="";document.getElementById("profileContent").innerHTML="";document.getElementById("view").innerHTML="";selected=null;stack=[];window.tmResetListings&&window.tmResetListings();show("login");return}
+if(document.getElementById("directory").classList.contains("on"))render();
+if(selected){const u=users.find(x=>x.id===selected.id);if(!u){selected=null;stack=[];render();show("directory");return}selected=u;if(document.getElementById("profile").classList.contains("on")||document.getElementById("view").classList.contains("on"))renderProfile()}}
+document.getElementById("search").oninput=render;document.getElementById("sort").onchange=render;
+</script>
+<script>
+/* Transactions, disputes, reports and moderation have no real data source yet. */
+const tx=[],disputes=[],reports=[],history=[];
+const T=id=>tx.find(t=>t.id===id);
+
+const $=id=>document.getElementById(id);
+const money=n=>"₦"+n.toLocaleString("en-NG");
+const demo='<span class="demo">NOT CONNECTED YET</span>';
+const head=(title,sub)=>`<h1>${title}</h1><p class="sub">${sub}</p>${demo}`;
+const panel=(title,body)=>`<div class="panel"><h2>${title}</h2>${body}</div>`;
+const info=rows=>rows.map(([k,v])=>`<div class="info">${k}: ${esc(v)}</div>`).join("");
+const row=(go,id,title,sub,tag="")=>`<button class="row" data-go="${go}" data-id="${id}"><span><b>${title}</b><small>${sub}</small></span>${tag?`<span class="tag">${tag}</span>`:""}<span class="chev">›</span></button>`;
+const list=(items,empty)=>items.length?items.join(""):`<div class="empty">${empty}</div>`;
+const newest=(a,b)=>b.date.localeCompare(a.date);
+const shots=()=>'<div class="empty">Images are not connected yet.</div>';
+const txRow=t=>row("txItem",t.id,esc(t.item),`${money(t.amount)} · ${t.date}`,t.status);
+const repRow=(r,about)=>row("report",r.id,r.reason,`${about?"From "+r.from.n:"Against "+r.to.n} · ${r.date}`,r.status);
+const mine=t=>t.buyer===selected||t.seller===selected;
+const forms={warn:["Warn User","warning"],suspend:["Suspend User","suspension"],ban:["Ban User","ban"]};
+
+const views={
+txList:()=>head("Transaction History",esc(selected.n))+list(tx.filter(mine).sort(newest).map(txRow),"Transactions are not connected yet, so none can be shown."),
+txItem:({id})=>{const t=T(id);return head("Transaction Details",t.id)+panel("Information",info([["Item",t.item],["Amount",money(t.amount)],["Date",t.date],["Status",t.status],["Buyer",t.buyer.n],["Seller",t.seller.n],["Transaction ID",t.id]]))+panel("Attached images",shots())},
+dspList:()=>head("Transaction Disputes",esc(selected.n))+list(disputes.filter(d=>mine(T(d.tx))).sort(newest).map(d=>row("dispute",d.id,d.reason,`${T(d.tx).item} · ${d.date}`,d.status)),"Disputes are not connected yet, so none can be shown."),
+dispute:({id})=>{const d=disputes.find(x=>x.id===id),t=T(d.tx);return head("Dispute Details",d.id)+panel("Information",info([["Reason",d.reason],["Opened by",d.by.n],["Date",d.date],["Status",d.status]]))+panel("Description",`<p class="text">${d.text}</p>`)+panel("Evidence images",shots())+panel("Related transaction",info([["Transaction ID",t.id],["Item",t.item],["Amount",money(t.amount)],["Date",t.date],["Status",t.status],["Buyer",t.buyer.n],["Seller",t.seller.n]]))},
+reports:()=>head("User Reports",esc(selected.n))+`<div class="nav2">${row("about","","Reports Made About You","Reports other users made about "+esc(selected.n))}${row("made","","Reports You Made About Others","Reports "+esc(selected.n)+" submitted")}</div>`,
+about:()=>head("Reports Made About You","About "+esc(selected.n))+list(reports.filter(r=>r.to===selected).sort(newest).map(r=>repRow(r,true)),"Reports are not connected yet, so none can be shown."),
+made:()=>head("Reports You Made About Others","Submitted by "+esc(selected.n))+list(reports.filter(r=>r.from===selected).sort(newest).map(r=>repRow(r,false)),"Reports are not connected yet, so none can be shown."),
+report:({id})=>{const r=reports.find(x=>x.id===id);return head("Report Details",r.id)+panel("Information",info([["Reason",r.reason],["Reported by",r.from.n],["Reported user",r.to.n],["Date",r.date],["Status",r.status]]))+panel("Description",`<p class="text">${r.text}</p>`)+panel("Evidence images",shots())},
+mod:({id})=>{const m=history.find(x=>x.id===id);return head(m.type+" Details",m.id)+panel("Information",info([["User",m.user.n],["Action",m.type],["Date",m.date],["Reason",m.reason],...(m.duration?[["Duration",m.duration]]:[]),...(m.note?[["Message",m.note]]:[])]))},
+form:({kind,draft,error})=>head(forms[kind][0],esc(selected.n))+`<form id="modForm" class="panel form" novalidate>${error?`<p class="error" role="alert">${error}</p>`:""}<label>Reason<input name="reason" value="${esc(draft.reason||"")}" placeholder="Why this ${forms[kind][1]}?"></label>${kind==="warn"?`<label>Message (optional)<textarea name="message">${esc(draft.message||"")}</textarea></label>`:""}${kind==="suspend"?`<label>Suspension duration<select name="duration"><option value="">Choose duration</option>${["24 hours","3 days","7 days","30 days"].map(x=>`<option${draft.duration===x?" selected":""}>${x}</option>`).join("")}</select></label>`:""}<div class="btns"><button class="btn">Review ${forms[kind][1]}</button></div></form>`,
+confirm:({kind,draft})=>head("Confirm "+forms[kind][1],"Check the details before submitting.")+panel("Summary",info([["User",selected.n],["Action",forms[kind][0]],["Reason",draft.reason],...(kind==="warn"?[["Message",draft.message||"None"]]:[]),...(kind==="suspend"?[["Duration",draft.duration]]:[])]))+`<p class="notice">Moderation is not connected: this will not affect the user.</p><div class="btns"><button class="btn ghost" data-act="edit">Edit</button><button class="btn" data-act="submit">Confirm (not saved)</button></div>`,
+done:({kind})=>head("Nothing was submitted","Moderation actions are not connected yet.")+`<p class="notice" role="status">The ${forms[kind][1]} was <b>not</b> sent or saved. ${esc(selected.n)}'s status and moderation history are unchanged.</p><div class="btns"><button class="btn" data-act="finish">Return to User Details</button></div>`
+};
+
+let stack=[];
+function draw(){const r=stack[stack.length-1];if(!r){show("profile");return}$("view").innerHTML=views[r.name](r);show("view")}
+function go(route){stack.push(route);draw()}
+
+$("profile").addEventListener("click",e=>{
+const a=e.target.closest("[data-go]");if(a){stack=[];go({name:a.dataset.go,id:a.dataset.id});return}
+const m=e.target.closest("[data-form]");if(m){stack=[];go({name:"form",kind:m.dataset.form,draft:{}})}});
+$("view").addEventListener("click",e=>{
+const a=e.target.closest("[data-go]");if(a){go({name:a.dataset.go,id:a.dataset.id});return}
+const b=e.target.closest("[data-act]");if(!b)return;
+if(b.dataset.act==="edit"){stack.pop();draw()}
+else if(b.dataset.act==="submit"){const {kind}=stack[stack.length-1];stack=[{name:"done",kind}];draw()}
+else{stack=[];draw()}});
+$("view").addEventListener("submit",e=>{
+e.preventDefault();const r=stack[stack.length-1];
+r.draft=Object.fromEntries([...new FormData(e.target)].map(([k,v])=>[k,v.trim()]));
+r.error=!r.draft.reason?"Please enter a reason.":r.kind==="suspend"&&!r.draft.duration?"Please choose a suspension duration.":"";
+if(r.error)draw();else go({name:"confirm",kind:r.kind,draft:r.draft})});
+
+$("back").onclick=()=>{
+if($("view").classList.contains("on")){stack.pop();draw()}
+else show($("profile").classList.contains("on")?returnPage:"home")};
+</script>
+<script>
+function status(msg,{login=false,retry=false,account="",connected=false,ready=false}={}){
+const g=id=>document.getElementById(id);
+g("connMsg").textContent=msg;g("conn").hidden=false;g("loginForm").hidden=!login;g("retry").hidden=!retry;
+g("signout").hidden=!account;g("account").textContent=account?"Signed in as "+account:"";
+if(ready&&g("login").classList.contains("on"))show("start")}
+/* Retry reloads the page (a failed module download is only fetched again after a reload). */
+document.querySelector("#retry button").onclick=()=>location.reload();
+document.getElementById("loginForm").onsubmit=e=>e.preventDefault();
+setTimeout(()=>{if(!window.tmModuleStarted)status("Not connected: this browser did not run the Firebase script. Open the dashboard in an up-to-date Chrome through http://localhost.",{retry:true})},8000);
+</script>
+<script>
+/* LISTINGS: demo records only. Nothing here reads or writes Firebase. */
+(()=>{
+const SEED=[
+ {id:'TM-1001',title:'Gaming Account',owner:'Demo seller 01',username:'@demo_seller_01',userId:'demo_user_001',category:'Gaming Accounts',price:'₦25,000',date:'2026-12-08',description:'Transferable gaming account listing · details provided by seller.',emoji:'🎮',status:'live',photos:3,videos:0,accountStatus:'Active (demo)',emailStatus:'Not available in current app preview',identityStatus:'Identity verification is not connected yet',reports:'No connected report records available',moderation:'No connected warning, suspension or ban records available',history:'Listing history is not connected yet',profile:'?profile=demo_user_001'},
+ {id:'TM-1002',title:'Social Media Account',owner:'Demo seller 02',username:'@demo_seller_02',userId:'demo_user_002',category:'Social Media Accounts',price:'₦15,000',date:'2026-12-08',description:'Transferable social media account listing · details provided by seller.',emoji:'📱',status:'live',photos:3,videos:0,accountStatus:'Active (demo)',emailStatus:'Not available in current app preview',identityStatus:'Identity verification is not connected yet',reports:'No connected report records available',moderation:'No connected warning, suspension or ban records available',history:'Listing history is not connected yet',profile:'?profile=demo_user_002'},
+ {id:'TM-1003',title:'Creator Account',owner:'Demo seller 03',username:'@demo_seller_03',userId:'demo_user_003',category:'Creator Accounts',price:'₦40,000',date:'2026-12-08',description:'Creator account with audience and channel details.',emoji:'🎥',status:'live',photos:4,videos:0,accountStatus:'Active (demo)',emailStatus:'Not available in current app preview',identityStatus:'Identity verification is not connected yet',reports:'No connected report records available',moderation:'No connected warning, suspension or ban records available',history:'Listing history is not connected yet',profile:'?profile=demo_user_003'},
+
+ {id:'TM-R-001',title:'Streaming Account',owner:'Demo seller 06',username:'@demo_seller_06',userId:'demo_user_006',category:'Streaming Accounts',price:'₦18,000',date:'2026-12-07',description:'Demo transferable streaming account listing. Seller-provided details appear here when connected.',emoji:'▶️',status:'warned',photos:3,videos:1,accountStatus:'Active (demo)',emailStatus:'Not available in current app preview',identityStatus:'Identity verification is not connected yet',reports:'No connected report records available',moderation:'1 warning (demo)',history:'Not connected in current app preview',profile:'?profile=demo_user_006',reason:'Demo reason: listing description needs clarification before it can remain active.',actionDate:'2026-12-09 10:30',actionHistory:[{action:'Warned',reason:'Listing description needs clarification before it can remain active.',date:'2026-12-09 10:30'}]},
+ {id:'TM-R-002',title:'Website & Domain',owner:'Demo seller 07',username:'@demo_seller_07',userId:'demo_user_007',category:'Websites & Domains',price:'₦75,000',date:'2026-12-06',description:'Demo website/domain transfer listing. Seller-provided transfer information appears here when connected.',emoji:'🌐',status:'suspended',photos:2,videos:1,accountStatus:'Active (demo)',emailStatus:'Not available in current app preview',identityStatus:'Identity verification is not connected yet',reports:'No connected report records available',moderation:'1 suspension (demo)',history:'Not connected in current app preview',profile:'?profile=demo_user_007',reason:'Demo reason: ownership and transfer permission need to be reviewed.',duration:'7 days',until:'2026-12-16 10:30',actionDate:'2026-12-09 10:30',actionHistory:[{action:'Suspended',reason:'Ownership and transfer permission need to be reviewed.',duration:'7 days',date:'2026-12-09 10:30'}]},
+ {id:'TM-R-003',title:'Developer Account',owner:'Demo seller 08',username:'@demo_seller_08',userId:'demo_user_008',category:'Developer Accounts',price:'₦55,000',date:'2026-12-05',description:'Demo transferable developer account listing. Seller-provided details appear here when connected.',emoji:'💻',status:'deleted',photos:3,videos:2,accountStatus:'Active (demo)',emailStatus:'Not available in current app preview',identityStatus:'Identity verification is not connected yet',reports:'No connected report records available',moderation:'1 deletion (demo)',history:'Not connected in current app preview',profile:'?profile=demo_user_008',reason:'Demo reason: listing does not meet Trustmart listing requirements.',actionDate:'2026-12-09 10:30',actionHistory:[{action:'Deleted',reason:'Listing does not meet Trustmart listing requirements.',date:'2026-12-09 10:30'}]}
+
+
+];
+const $=id=>document.getElementById(id);
+const fresh=()=>JSON.parse(JSON.stringify(SEED.filter(x=>x.status!=="live")));
+let liveReady=false,liveError="",busy=false;
+let listings=fresh(),current=null,folder="live",filter="live",action="";
+/* Real submissions. null = not loaded yet. Kept apart from the demo records. */
+let pending=null,pendingError="";
+/* Deployed Cloudflare Worker (no trailing slash). Private media links come from POST /sign-view. */
+const UPLOAD_WORKER_URL="https://trustmart-upload.trustmart12345.workers.dev";
+const PUBLIC_PREFIX="https://res.cloudinary.com/wewdaljy/image/upload/";
+const mine=["lsHome","lsRestricted","lsDirectory","lsDetail","lsNotices"];
+pages.push(...mine);
+
+const RESTRICTED=["warned","suspended","deleted"];
+const isLive=x=>x.status==="live"||x.status==="approved";
+const isRestricted=x=>RESTRICTED.includes(x.status);
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const date=d=>new Date(d+"T00:00:00").toLocaleDateString("en-NG");
+const NA="Not available in current app preview";
+const tag=x=>`<span class="tag ls-${x.status==="approved"?"live":x.status}">${x.status==="pending"?"Pending review":cap(x.status)}</span>`;
+
+function counts(){
+const n={live:listings.filter(isLive).length,restricted:listings.filter(isRestricted).length};
+RESTRICTED.forEach(s=>n[s]=listings.filter(x=>x.status===s).length);n.pending=pending?pending.length:"–";
+document.querySelectorAll("[data-ls-count]").forEach(e=>e.textContent=n[e.dataset.lsCount])}
+
+const TITLES={live:["Live Listings","Digital account listings currently online."],pending:["Pending Listings","Digital account listings waiting for your review."],warned:["Warned Listings","Listings whose owners have received a warning."],suspended:["Suspended Listings","Listings currently suspended."],deleted:["Deleted Listings","Deleted listings available for recovery."]};
+
+function inFolder(x){
+if(folder!=="live")return x.status===folder;
+if(x.status!=="pending"&&!["deleted","rejected"].includes(x.status))return filter==="all"||(filter==="live"?isLive(x):x.status===filter);
+return false}
+
+function renderList(){
+$("lsHeading").textContent=TITLES[folder][0];$("lsSubtitle").textContent=TITLES[folder][1];
+$("lsChips").hidden=folder!=="live";
+document.querySelectorAll("[data-ls-filter]").forEach(b=>b.classList.toggle("on",b.dataset.lsFilter===filter));
+const q=$("lsSearch").value.trim().toLowerCase();
+const real=folder==="pending"||folder==="live";
+const waiting=folder==="pending"?(pendingError||(pending?"":"Loading submissions…")):folder==="live"?(liveError||(liveReady?"":"Loading live listings…")):"";
+document.querySelector("#lsDirectory .demo").textContent=real?"LIVE SUBMISSIONS":"DEMO DATA · NOT CONNECTED YET";
+if(waiting){$("lsList").innerHTML=`<div class="empty">${esc(waiting)}</div>`;return}
+const rows=(folder==="pending"?pending:listings).filter(x=>inFolder(x)&&(!q||[x.title,x.owner,x.username,x.id].join(" ").toLowerCase().includes(q)));
+$("lsList").innerHTML=rows.length?rows.map(x=>`<button class="row ls-row" data-ls-id="${esc(x.id)}"><span class="ls-thumb">${x.thumb?`<img src="${esc(x.thumb)}" alt="">`:x.emoji}</span><span class="ls-body"><b>${esc(x.title)}</b><small>${esc(x.owner)} · ${esc(x.category)}</small><small>${esc(x.id)} · Posted ${date(x.date)}</small><small><b>${esc(x.price)}</b></small>${RESTRICTED.includes(folder)?`<small>Reason: ${esc(x.reason||"Not recorded")}</small>`:""}</span>${tag(x)}<span class="chev">›</span></button>`).join(""):'<div class="empty">No listings found.</div>'}
+
+function openFolder(name){
+if(name==="restricted"){counts();show("lsRestricted");return}
+folder=name;filter="live";$("lsSearch").value="";renderList();show("lsDirectory")}
+
+/* Shared detail-page pieces */
+const tiles=(n,video,label)=>`<div class="ls-media">${n>0?Array.from({length:n},(_,i)=>`<div class="ls-shot${video?" video":""}"><span>${video?"▶":"▧"}</span>${label} ${i+1}</div>`).join(""):`<div class="empty">No ${label.toLowerCase()}s uploaded in this demo.</div>`}</div>`;
+const line=(k,v)=>`<div class="ls-line"><span>${k}</span><b>${esc(v||NA)}</b></div>`;
+const tile=(k,v)=>`<div class="ls-tile"><small>${k}</small><b>${esc(v||NA)}</b></div>`;
+const box=(title,body)=>`<div class="panel"><h2>${title}</h2>${body}</div>`;
+const step=(n,title,help,body,extra="")=>`<section class="panel"><div class="ls-head"><span class="ls-num">${n}</span><h2>${title}</h2>${extra}</div><p class="ls-muted">${help}</p>${body}</section>`;
+const owner=x=>`<div class="ls-owner"><div><b>${esc(x.owner)}</b><div class="ls-muted">${esc(x.username)} · ${esc(x.userId)}</div></div><button class="ls-link" data-ls-act="profile">View owner's profile ↗</button></div>`;
+const overview=x=>`<div class="panel"><div class="ls-top"><div class="ls-hero">${x.emoji}<small>${x.photos} listing pictures · ${x.videos} listing videos</small></div><div><h2>${esc(x.title)}</h2>${tag(x)}<p class="ls-price">${esc(x.price)}</p><p class="ls-muted">${esc(x.description)}</p></div></div><div class="ls-grid">${tile("Listing ID",x.id)}${tile("Category",x.category)}${tile("Date posted",date(x.date))}${tile("Asking price",x.price)}</div></div>`;
+const media=x=>box("Listing pictures and videos",`<p class="ls-muted">Media uploaded for this listing.</p><p class="ls-sub">Listing pictures</p>${tiles(x.photos,false,"Listing picture")}<p class="ls-sub">Listing videos</p>${tiles(x.videos,true,"Listing video")}<p class="ls-note">Demo preview tiles. The actual files will appear here once media storage is connected.</p>`);
+const seller=x=>box("Seller account information",owner(x)+`<div class="ls-grid">${tile("Account status",x.accountStatus)}${tile("Previous reports",x.reports)}${tile("Warnings / suspensions / deletions",x.moderation)}${tile("Previous listings",x.history)}${tile("Registration date",NA)}${tile("Email / phone / full name",NA)}</div>`);
+const verification=x=>`<p class="ls-sub">Verification pictures</p>${tiles(x.verificationPhotos,false,"Verification picture")}<p class="ls-sub">Verification videos</p>${tiles(x.verificationVideos,true,"Verification video")}<p class="ls-sub">Verification documents</p>${tiles(x.verificationDocs,false,"Verification document")}<div class="notice">The current Trustmart app preview has no connected identity-verification submission flow or uploaded verification files. No real ID photos, selfies, videos or documents are invented. Submitted files will appear here when verification is implemented.</div>`;
+const preview='<div class="btns"><button class="btn ghost" data-ls-act="notices">View notification preview</button></div>';
+
+function liveDetail(x){return overview(x)+media(x)+seller(x)
++box("Admin actions",'<p class="ls-muted">Choose an action for this listing.</p><div class="ls-actions"><button class="btn ls-amber" data-ls-act="warn">Warn</button><button class="btn ls-purple" data-ls-act="suspend">Suspend</button><button class="btn ls-red" data-ls-act="delete">Delete</button></div>')
++box("Related account listing activity",'<p class="ls-muted">Account listing chat and transaction links are currently available.</p>')+preview}
+
+/* Real pending submission */
+const when=d=>d?new Date(d+"T00:00:00").toLocaleDateString("en-NG"):"Not recorded";
+const gallery=(urls,label)=>`<div class="ls-media">${urls.length?urls.map((u,i)=>`<a class="ls-shot pic" href="${esc(u)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><img src="${esc(u)}" alt="${label} ${i+1}" referrerpolicy="no-referrer"></a>`).join(""):`<div class="empty">No ${label.toLowerCase()}s to show.</div>`}</div>`;
+function sellerInfo(uid,x){
+const u=uid?users.find(v=>v.id===uid):null;
+if(!u)return(x&&x.ownerName?line("Name (from listing)",x.ownerName)+line("Username (from listing)",x.ownerUsername||"Not set"):"")+line("User ID",uid||"Not recorded")+'<p class="ls-muted">No user record was found for this seller.</p>';
+return line("Name",u.n)+line("Username",u.username||"Not set")+line("Email",u.e||"Not recorded")+line("User ID",u.id)+line("Account status",u.s||"Not set")+line("Registered",day(u.d))+line("Country",u.country||"Not provided")+`<p><a class="ls-link" href="${esc(profileUrl(u.id))}" target="_blank" rel="noopener noreferrer">View seller profile ↗</a></p>`}
+function pendingDetail(x){
+return step(1,"Account listing media","Pictures attached to the listing. These are the buyer-facing pictures.",`<p class="ls-sub">Account pictures</p>${gallery(x.pictures,"Account picture")}`,tag(x))
++step(2,"Listing information","The details the seller submitted.",line("Listing name",x.title)+line("Listing ID",x.id)+line("Category",x.category)+line("Platform",x.platform)+line("Account age",x.accountAge||"Not provided")+line("Country/region",x.region||"Not provided")+line("Asking price",x.price)+line("Transfer permitted",x.transferConfirmed?"Yes, confirmed by seller":"Not confirmed")+line("Date submitted",when(x.date))+line("Description",x.description))
++step(3,"Account verification","Private files for administrators only. They are separate from the listing pictures above.",`<p class="ls-muted">Submitted: ${x.verificationPictureCount} verification picture${x.verificationPictureCount===1?"":"s"} · ${x.hasVerificationVideo?"1 verification video":"no verification video"}</p><div id="lsPrivate"></div>`)
++step(4,"Seller account information","The Trustmart account that submitted this listing.",sellerInfo(x.uid,x))
++step(5,"Admin review",x.status==="pending"?"Approve to publish, or reject with a reason the seller will see.":"This listing has been approved and is live.",x.status==="pending"?'<div class="ls-actions"><button class="btn" data-ls-act="approve">Approve Listing</button><button class="btn ls-red" data-ls-act="reject">Reject Listing</button></div>':"")}
+
+/* Private media: read listings/{id}/private/verification, then ask the Worker (POST /sign-view)
+   for short-lived signed links. Private files are never shown through public Cloudinary URLs. */
+const refOf=(r,type)=>{const publicId=r&&typeof r.publicId==="string"?r.publicId.trim():"";const format=r&&typeof r.format==="string"?r.format.trim():"";
+return publicId?{publicId,resourceType:type,format}:null};
+const expiryText=v=>{let t=typeof v==="number"?(v<1e12?v*1000:v):typeof v==="string"?Date.parse(v):NaN;
+return Number.isFinite(t)?"These private links expire at "+new Date(t).toLocaleTimeString("en-NG",{hour:"2-digit",minute:"2-digit"})+".":"These private links expire soon."};
+/* Signed links last about an hour. Refresh them shortly before they expire, unless the admin is watching the video. */
+let privTimer=0;
+function schedulePrivRefresh(x,expiresAt){
+clearTimeout(privTimer);
+const end=typeof expiresAt==="string"?Date.parse(expiresAt):NaN;
+if(!Number.isFinite(end))return;
+const wait=ms=>{privTimer=setTimeout(()=>{
+if(current!==x||!$("lsDetail").classList.contains("on"))return;
+const v=$("lsContent").querySelector("video");
+if(v&&!v.paused&&!v.ended){wait(60000);return}
+loadPrivate(x)},Math.min(Math.max(ms,15000),2147000000))};
+wait(end-Date.now()-120000)}
+async function loadPrivate(x){
+clearTimeout(privTimer);
+const host=()=>current===x?$("lsPrivate"):null;
+if(!host())return;
+host().innerHTML='<div class="empty">Loading verification media…</div>';
+try{
+const v=await window.tmReadVerification(x.id);
+if(!v)throw new Error("No private verification record was found for this listing.");
+const picRefs=(Array.isArray(v.pictures)?v.pictures:[]).map(p=>refOf(p,"image"));
+const vidRef=v.video?refOf(v.video,"video"):null;
+if(picRefs.some(r=>!r)||(v.video&&!vidRef))throw new Error("The private verification record has a file reference without a publicId.");
+const items=[...picRefs];if(vidRef)items.push(vidRef);
+if(!items.length)throw new Error("The private verification record has no files.");
+const token=await window.tmAdminToken();
+const res=await fetch(UPLOAD_WORKER_URL+"/sign-view",{method:"POST",headers:{Authorization:"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({items})});
+const data=await res.json().catch(()=>({}));
+if(!res.ok)throw new Error(res.status===401||res.status===403?"The upload service refused access. Sign in again with an administrator account.":(data.error||"The verification media could not be loaded."));
+const urls=Array.isArray(data.urls)?data.urls:[];
+if(urls.length!==items.length||!urls.every(u=>typeof u==="string"&&/^https:\/\//.test(u)))throw new Error("The upload service returned an unexpected response.");
+if(!host())return;
+/* The Worker returns urls in the same order as items: pictures first, then the video. */
+const picUrls=urls.slice(0,picRefs.length),vidUrl=vidRef?urls[picRefs.length]:"";
+host().innerHTML=`<p class="ls-sub">Verification pictures</p>${gallery(picUrls,"Verification picture")}<p class="ls-sub">Verification video</p>${vidUrl?`<video class="ls-video" controls preload="metadata" src="${esc(vidUrl)}"></video><p><a class="ls-link" href="${esc(vidUrl)}" target="_blank" rel="noopener noreferrer">Open video in a new tab ↗</a></p>`:'<div class="empty">No verification video was recorded.</div>'}<p class="ls-note">${esc(expiryText(data.expiresAt))}</p><div class="btns"><button class="btn ghost" data-ls-act="reload">Refresh private links</button></div>`;
+schedulePrivRefresh(x,data.expiresAt);
+}catch(e){
+if(host())host().innerHTML=`<div class="notice ls-bad">${esc(e.message==="Failed to fetch"?"The upload service could not be reached.":e.code==="permission-denied"?"The database rules did not allow reading this listing's private verification record. (permission-denied)":e.message)}</div><div class="btns"><button class="btn ghost" data-ls-act="reload">Try again</button></div>`}}
+
+/* Called by the Firebase script with the pending documents, or with an error. */
+function toListing(d){
+const at=d.createdAt&&d.createdAt.toDate?d.createdAt.toDate():null;
+const pictures=(Array.isArray(d.pictures)?d.pictures:[]).map(p=>String(p&&p.url||"")).filter(u=>u.startsWith(PUBLIC_PREFIX));
+const uid=typeof d.ownerUid==="string"?d.ownerUid:"";
+const owner=uid?users.find(v=>v.id===uid):null;
+const ownerName=String(d.ownerName||""),ownerUsername=d.ownerUsername?"@"+String(d.ownerUsername):"";
+return{real:true,id:d.id,uid,status:"pending",category:String(d.category||""),platform:String(d.platform||""),
+title:String(d.title||"").trim()||[d.category,d.platform].filter(Boolean).join(" · ")||"Untitled listing",accountAge:d.accountAge||"",region:d.region||"",description:d.description||"",
+ownerName,ownerUsername,transferConfirmed:d.transferConfirmed===true,
+verificationPictureCount:Number(d.verificationPictureCount)||0,hasVerificationVideo:d.hasVerificationVideo===true,
+price:"₦"+(Number(d.price)||0).toLocaleString("en-NG"),created:at?at.getTime():0,
+date:at?[at.getFullYear(),String(at.getMonth()+1).padStart(2,"0"),String(at.getDate()).padStart(2,"0")].join("-"):new Date().toISOString().slice(0,10),
+owner:owner?owner.n:ownerName||"Unknown seller",username:owner?owner.username:ownerUsername,emoji:"🖼️",pictures,thumb:pictures[0]||""}}
+window.tmSetLive=(docs,error="")=>{
+liveError=error;liveReady=!!docs;
+listings=listings.filter(x=>!x.real).concat((docs||[]).map(d=>({...toListing(d),status:"live"})).sort((a,b)=>b.created-a.created));
+counts();if(folder==="live"&&$("lsDirectory").classList.contains("on"))renderList()};
+async function moderate(x,approve,reason){
+if(busy)return;busy=true;$("lsContent").querySelectorAll("[data-ls-act]").forEach(b=>b.disabled=true);
+try{await window.tmModerate(x.id,approve,reason);closeModal();alert(approve?"Listing approved. The seller has been notified.":"Listing rejected. The seller has been notified.")}
+catch(e){console.error(e);alert(e.code==="permission-denied"?(!approve&&/[\r\n]/.test(String(reason||""))?"Nothing was changed: Firestore refused this rejection. The current rules only accept a reason written as one line, so remove the line breaks and try again. (permission-denied)":"Nothing was changed: the Firestore rules do not allow this action yet. (permission-denied)"):"Nothing was changed. "+(e.message||"Please try again."));if(current===x)renderDetail()}
+finally{busy=false}}
+window.tmSetPending=(docs,error="")=>{
+pendingError=error;pending=docs?docs.map(toListing).sort((a,b)=>b.created-a.created):null;
+counts();
+if(folder!=="pending")return;
+if($("lsDirectory").classList.contains("on"))renderList();
+if(current&&current.real&&current.status==="pending"&&pending){const next=pending.find(x=>x.id===current.id);
+if(next)current=next;
+else if($("lsDetail").classList.contains("on")){current=null;$("lsContent").innerHTML="";renderList();show("lsDirectory")}}};
+
+function restrictedDetail(x){
+const past=(x.actionHistory||[]).slice().reverse().map(h=>tile(`${esc(h.action)} · ${esc(h.date||"Date not available")}`,"Reason: "+(h.reason||"No reason recorded")+(h.duration?" · Duration: "+h.duration:""))).join("");
+const control=x.status==="suspended"?box("Suspension control",'<p class="ls-muted">Cancel the suspension and return this listing to Live Listings.</p><button class="btn" data-ls-act="unsuspend">Cancel Suspension</button>'):x.status==="deleted"?box("Deleted listing recovery",'<p class="ls-muted">Recover this listing and return it to Live Listings.</p><button class="btn" data-ls-act="recover">Recover Listing</button>'):"";
+return overview(x)+media(x)+seller(x)
++box("Verification information",`<p class="ls-muted">The seller's account verification, separate from the listing media above.</p>${line("Email verification",x.emailStatus)}${line("Identity verification",x.identityStatus)}${verification(x)}`)
++`<div class="notice ls-bad"><b>Why this listing was ${x.status}:</b><br>${esc(x.reason||"No reason recorded")}<br><b>Action date:</b> ${esc(x.actionDate||"Not available")}${x.status==="suspended"?`<br><b>Duration:</b> ${esc(x.duration)}<br><b>Until:</b> ${esc(x.until)}`:""}</div>`
++box("Admin action history",`<div class="ls-grid">${past||'<p class="ls-muted">No admin actions recorded.</p>'}</div>`)+control+preview}
+
+function renderDetail(){const x=current;
+document.querySelector("#lsDetail .demo").textContent=x.real?"LIVE SUBMISSION":"DEMO DATA · NOT CONNECTED YET";
+$("lsContent").innerHTML=x.real?pendingDetail(x):isRestricted(x)?restrictedDetail(x):liveDetail(x);
+if(x.real)loadPrivate(x)}
+
+function renderNotices(){
+const x=current,n={warn:["Trustmart account warning",`Be careful. This account has been warned by Trustmart. Please proceed with caution. Reason: ${x.reason}`],suspend:["Your listing has been suspended",`Your listing “${x.title}” has been suspended for ${x.duration}. Reason: ${x.reason}`],delete:["Your listing has been deleted",`Your listing “${x.title}” was deleted by Trustmart. Reason: ${x.reason}`]}[x.lastAction]||["Notification preview",`Moderation notices for ${x.owner} will show on their normal notification page.`];
+$("lsFeed").innerHTML=box(esc(n[0]),`<p class="ls-muted">${esc(n[1])}</p>`)+'<p class="ls-note">Preview only. No real notification is sent.</p>'}
+
+const MODAL={warn:["Warn listing owner","The reason will be sent to the owner and shown in the chat warning for both participants.","Continue"],suspend:["Suspend listing","The listing will show a Suspended badge. Related chats and transaction links will be blocked for the selected duration.","Continue"],delete:["Delete listing","The listing will be removed from the marketplace and the owner’s profile. This action has no expiry.","Confirm deletion"],approve:["Approve listing","Confirm approval. You can add a note for the admin history.","Confirm Approval"],reject:["Reject listing","Enter the reason this listing is being rejected.","Confirm Rejection"],cancel:["Cancel approval","Enter why this approved listing is being returned to Pending.","Cancel Approval"]};
+const DONE={warn:["warned","Warned"],suspend:["suspended","Suspended"],delete:["deleted","Deleted"],approve:["approved","Approved"],reject:["rejected","Rejected"],cancel:["pending","Approval Cancelled"]};
+const closeModal=()=>$("lsModal").hidden=true;
+function openModal(kind){
+action=kind;const [title,intro,ok]=MODAL[kind];
+$("lsModalTitle").textContent=title;$("lsModalIntro").textContent=intro;$("lsConfirm").textContent=ok;
+$("lsForm").reset();$("lsReason").placeholder=kind==="approve"?"Optional approval note…":"Reason is required…";
+$("lsDurationWrap").hidden=kind!=="suspend";$("lsModal").hidden=false;$("lsReason").focus()}
+
+function record(label,reason,duration){
+current.actionDate=new Date().toLocaleString("en-NG");
+(current.actionHistory=current.actionHistory||[]).push({action:label,reason,date:current.actionDate,duration})}
+function finish(msg){counts();renderDetail();window.scrollTo(0,0);alert(msg)}
+
+$("lsForm").onsubmit=e=>{
+e.preventDefault();
+const reason=$("lsReason").value.trim(),duration=action==="suspend"?$("lsDuration").value:"";
+if(!reason&&action!=="approve"){$("lsReason").focus();return}
+if(action==="suspend"&&!duration){$("lsDuration").focus();return}
+if(current.real){if(action==="reject"&&confirm("Reject “"+current.title+"”?\n\nReason: "+reason+"\n\nThe seller will see this exact reason."))moderate(current,false,reason);return}
+const [state,label]=DONE[action];current.status=state;current.lastAction=action;
+if(["warn","suspend","delete"].includes(action))current.reason=reason;
+else current.decisionReason=action==="cancel"?"Approval cancelled: "+reason:reason||"Approved by admin.";
+if(action==="suspend"){current.duration=duration;const end=new Date();end.setDate(end.getDate()+(duration==="24 hours"?1:parseInt(duration,10)));current.until=end.toLocaleString("en-NG")}
+record(label,reason||"Approved by admin.",duration);closeModal();
+finish("Preview only: this action is not saved or sent because no backend is connected.")};
+
+function restore(kind){
+const msg=kind==="unsuspend"?"Suspension cancelled by admin; listing restored to Live Listings.":"Deleted listing recovered by admin and restored to Live Listings.";
+current.status="live";current.reason=msg;current.lastAction=kind;
+record(kind==="unsuspend"?"Suspension Cancelled":"Listing Recovered",msg,"");
+finish("Preview only: listing restored to Live Listings. No backend is connected.")}
+
+$("enterListings").onclick=()=>{selected=null;stack=[];counts();show("lsHome")};
+document.querySelectorAll("[data-ls-open]").forEach(b=>b.onclick=()=>openFolder(b.dataset.lsOpen));
+document.querySelectorAll("[data-ls-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.lsFilter;renderList()});
+$("lsSearch").oninput=renderList;
+$("lsList").onclick=e=>{const b=e.target.closest("[data-ls-id]");if(!b)return;current=(folder==="pending"?pending||[]:listings).find(x=>x.id===b.dataset.lsId);if(!current)return;renderDetail();show("lsDetail")};
+$("lsContent").onclick=e=>{const b=e.target.closest("[data-ls-act]");if(!b)return;const a=b.dataset.lsAct;
+if(a==="profile")alert("In the connected app, this opens the owner’s Trustmart profile using their user ID: "+current.userId);
+else if(a==="notices"){renderNotices();show("lsNotices")}
+else if(a==="reload")loadPrivate(current);
+else if(a==="unsuspend"||a==="recover")restore(a);
+else if(a==="approve"&&current.real){if(confirm("Approve “"+current.title+"” and publish it?"))moderate(current,true,"")}
+else openModal(a)};
+$("lsCancel").onclick=closeModal;
+$("lsModal").onclick=e=>{if(e.target===$("lsModal"))closeModal()};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+
+/* One back button for the whole dashboard; Users pages keep their own behaviour. */
+const usersBack=$("back").onclick;
+$("back").onclick=e=>{
+const on=id=>$(id).classList.contains("on");
+if(on("home")||on("lsHome"))show("start");
+else if(on("lsRestricted"))show("lsHome");
+else if(on("lsDirectory"))show(RESTRICTED.includes(folder)?"lsRestricted":"lsHome");
+else if(on("lsDetail")){clearTimeout(privTimer);$("lsContent").querySelectorAll("video").forEach(v=>v.pause());renderList();show("lsDirectory")}
+else if(on("lsNotices"))show("lsDetail");
+else usersBack(e)};
+
+/* Called on sign-out or lost access: clear listing pages and demo changes. */
+window.tmResetListings=()=>{clearTimeout(privTimer);closeModal();liveReady=false;liveError="";listings=fresh();current=null;pending=null;pendingError="";$("lsSearch").value="";["lsList","lsContent","lsFeed"].forEach(id=>$(id).innerHTML="")};
+})();
+</script>
+<script type="module">
+/* Read-only connection to the same Firebase project as the TRUSTMART website.
+   These web config values are public identifiers. Access is enforced by Firestore rules. */
+const config={apiKey:"AIzaSyAGbZNtFGHfiWY93XixF-iRdn_W1dcfdpE",authDomain:"trustmart-gbolly.firebaseapp.com",projectId:"trustmart-gbolly",appId:"1:43145346087:web:09e27b4226530bdecba202",storageBucket:"trustmart-gbolly.firebasestorage.app",messagingSenderId:"43145346087"};
+const SDK="https://www.gstatic.com/firebasejs/12.0.0/";
+const $=id=>document.getElementById(id);
+window.tmModuleStarted=true;
+const code=e=>e&&(e.code||e.message)||"unknown error";
+/* No step is allowed to wait forever. */
+const within=(promise,ms)=>new Promise((ok,bad)=>{const t=setTimeout(()=>bad(Object.assign(new Error("timed out"),{code:"timeout"})),ms);promise.then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);bad(e)})});
+
+const text=v=>typeof v==="string"?v.trim():"";
+const millis=v=>v&&typeof v.toMillis==="function"?v.toMillis():0;
+/* Only these fields are ever read into the page. */
+function toUser(snap){
+const d=snap.data(),username=text(d.username),email=text(d.email),name=text(d.displayName)||username||email||"Unnamed user",st=text(d.status).toLowerCase(),photo=text(d.photoURL);
+return{id:snap.id,n:name,e:email,username,s:st,c:["active","warned","suspended","banned"].includes(st)?st:"all",d:millis(d.createdAt),
+i:name.split(/\s+/).slice(0,2).map(w=>Array.from(w)[0]).join("").toUpperCase(),p:/^https:\/\//i.test(photo)?photo:"",
+provider:d.authProvider==="google"?"Google":d.authProvider==="password"?"Email and password":text(d.authProvider),country:text(d.country),terms:millis(d.termsAcceptedAt)}}
+
+const AUTH_MESSAGES={
+"auth/invalid-credential":"Incorrect email or password.",
+"auth/invalid-email":"Enter a valid email address.",
+"auth/user-disabled":"This account has been disabled.",
+"auth/too-many-requests":"Too many attempts. Wait a while and try again.",
+"auth/network-request-failed":"Internet problem. Check your connection.",
+"auth/unauthorized-domain":"This address is not authorized. In Firebase Authentication settings, add localhost to Authorized domains, and open the page as http://localhost.",
+"auth/operation-not-allowed":"This sign-in method is turned off in Firebase Authentication.",
+"auth/operation-not-supported-in-this-environment":"Google sign-in does not work here. Open the page in Chrome as http://localhost.",
+"auth/web-storage-unsupported":"The browser is blocking storage. Allow cookies and site data, then try again.",
+"auth/popup-blocked":"The Google window was blocked. Tap Sign in with Google again, or allow pop-ups for this page.",
+"auth/popup-closed-by-user":"The Google sign-in window was closed before finishing.",
+"auth/cancelled-popup-request":"The earlier Google sign-in was cancelled. Try again.",
+"timeout":"Sign-in did not respond. Check your connection and try again."};
+const authError=e=>"Authentication error: "+(AUTH_MESSAGES[e&&e.code]||"sign-in failed.")+" ("+code(e)+")";
+
+async function connect(){
+if(location.protocol!=="http:"&&location.protocol!=="https:"){
+status("Not connected: this file was opened directly ("+location.protocol+"//). Sign-in needs a web address. Serve the file with a local server and open it as http://localhost:8000/trustmart-main-admin-dashboard.html");return}
+status("Initializing Firebase…");
+let initializeApp,A,F;
+try{[{initializeApp},A,F]=await within(Promise.all(["app","auth","firestore"].map(m=>import(SDK+"firebase-"+m+".js"))),20000)}
+catch(e){console.error(e);status("Internet or Firebase loading error: the Firebase files from www.gstatic.com could not be loaded. Check your connection, turn off any ad blocker or data saver, then try again. ("+code(e)+")",{retry:true});return}
+let auth,db;
+try{
+/* A named app keeps the admin sign-in separate from the website's sign-in; it ends with the browser tab. */
+const app=initializeApp(config,"trustmart-admin");
+/* No popup resolver here: on phones it makes startup wait for Google's sign-in helper. It is passed to signInWithPopup instead. */
+auth=A.initializeAuth(app,{persistence:[A.browserSessionPersistence,A.inMemoryPersistence]});
+db=F.getFirestore(app);
+}catch(e){console.error(e);status("Firebase could not be initialized. ("+code(e)+")",{retry:true});return}
+status("Firebase initialized. Checking for a saved sign-in…");
+
+let stop=null,timer=0,run=0;
+let stopPending=null;
+const end=()=>{if(stop)stop();stop=null;if(stopPending)stopPending();stopPending=null;clearTimeout(timer)};
+/* Used by the Listings pages to request private verification links. */
+window.tmAdminToken=()=>auth.currentUser?auth.currentUser.getIdToken():Promise.reject(new Error("Sign in again to continue."));
+/* Reads listings/{listingId}/private/verification (owner and admins only, per Firestore rules). */
+/* One transaction: the listing and the seller's notification are saved together or not at all. */
+window.tmModerate=async(listingId,approve,reason)=>{
+const user=auth.currentUser;if(!user)throw new Error("Sign in again to continue.");
+/* A rejection can never go ahead without a written reason (the seller sees it word for word). */
+if(!approve){reason=String(reason||"").trim();if(!reason)throw new Error("A rejection reason is required.");if(reason.length>1000)throw new Error("The rejection reason must be 1000 characters or fewer.")}
+const ref=F.doc(db,"listings",String(listingId));
+await within(F.runTransaction(db,async t=>{
+const snap=await t.get(ref),d=snap.exists()?snap.data():null;
+if(!d||d.status!=="pending")throw new Error("This listing is no longer pending.");
+if(!d.ownerUid)throw new Error("This listing has no seller ID.");
+const now=F.serverTimestamp();
+/* buyer-facing copy: no seller ID, admin ID or verification data */
+if(approve)t.set(F.doc(db,"publicListings",ref.id),{listingId:ref.id,title:d.title,category:d.category,platform:d.platform,accountAge:d.accountAge||"",region:d.region||"",description:d.description,price:d.price,pictures:d.pictures,publishedAt:now});
+t.update(ref,approve?{status:"live",approvedAt:now,approvedBy:user.uid}:{status:"rejected",rejectionReason:reason,rejectedAt:now,rejectedBy:user.uid});
+t.set(F.doc(db,"users",d.ownerUid,"notifications",`listing_${ref.id}_${approve?"approved":"rejected"}`),{
+type:approve?"listing_approved":"listing_rejected",
+title:approve?"Listing approved 🎉":"Listing not approved",
+text:approve?"Good news! Your listing has been approved and is now live on Trustmart.\n\nThank you for selling with us. To keep the marketplace safe and trusted for everyone, please:\n• Keep posting genuine listings.\n• Give accurate account information.\n• Follow the Trustmart marketplace rules.\n• Avoid scams, misleading information and prohibited activities.\n\nListings that break these rules may be removed.":`Your listing wasn't approved this time.\n\nReason: ${reason}\n\nWhat to do next: please correct the issue above and make sure your account details, pictures and verification media are accurate and genuine. Before you submit another listing, read and follow the Trustmart marketplace rules. Listings involving scams, misleading information or prohibited activities will not be approved.\n\nWe appreciate your interest in Trustmart!`,
+read:false,createdAt:now});
+}),20000)};
+window.tmReadVerification=async listingId=>{if(!auth.currentUser)throw new Error("Sign in again to continue.");
+const snap=await within(F.getDoc(F.doc(db,"listings",String(listingId),"private","verification")),15000);return snap.exists()?snap.data():null};
+$("loginForm").onsubmit=async e=>{e.preventDefault();const f=e.target,email=f.email.value.trim(),password=f.password.value;
+if(!email||!password){status("Enter your email and password.",{login:true});return}
+f.password.value="";status("Signing in…");
+const before=run;
+try{await within(A.signInWithEmailAndPassword(auth,email,password),30000)}
+catch(err){if(run===before)status(authError(err),{login:true})}};
+$("googleBtn").onclick=async()=>{const before=run;
+const p=new A.GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});
+const popup=A.signInWithPopup(auth,p,A.browserPopupRedirectResolver);
+status("Finish signing in in the Google window. If no window appears, tap Try again.",{retry:true});
+try{await popup}catch(err){if(run===before)status(authError(err),{login:true})}};
+$("signout").querySelector("button").onclick=()=>A.signOut(auth).catch(e=>status("Authentication error: could not sign out. ("+code(e)+")",{retry:true}));
+
+async function onUser(user){
+const mine=++run;end();setUsers(null);
+if(!user){status("Waiting for admin sign-in. Sign in with an administrator account.",{login:true});return}
+const account=user.email||user.uid;
+status("Checking administrator permissions…",{account});
+let token;
+try{token=await within(A.getIdTokenResult(user,true),20000)}
+catch(e){if(mine===run)status("Authentication error: administrator permissions could not be checked. ("+code(e)+")",{account,retry:true});return}
+if(mine!==run)return;
+if(token.claims.admin!==true){status("This account is not an administrator, so no users were loaded. User ID: "+user.uid,{account,retry:true});return}
+status("Loading users…",{account});
+let firstUsers=true;
+const watchPending=()=>{stopPending=F.onSnapshot(F.query(F.collection(db,"listings"),F.where("status","==","pending")),
+snap=>{if(mine===run)window.tmSetPending(snap.docs.map(d=>({id:d.id,...d.data()})))},
+e=>{console.error(e);if(mine===run)window.tmSetPending(null,e.code==="permission-denied"?"The database rules do not yet allow reading listings. (permission-denied)":"Pending listings could not be loaded. ("+code(e)+")")})};
+let live=false;
+const watchLive=()=>F.onSnapshot(F.query(F.collection(db,"listings"),F.where("status","==","live")),
+snap=>{if(mine===run)window.tmSetLive(snap.docs.map(d=>({id:d.id,...d.data()})))},
+e=>{console.error(e);if(mine===run)window.tmSetLive(null,"Live listings could not be loaded. ("+code(e)+")")});
+timer=setTimeout(()=>status("Internet problem: Firestore has not responded. Check your connection, or tap Try again.",{account,retry:true}),15000);
+const failed=e=>{if(mine!==run)return;end();setUsers(null);
+status(e.code==="permission-denied"?"Firestore permission error: the security rules denied access to the users collection. (permission-denied)":"Not connected: users could not be loaded. ("+code(e)+")",{account,retry:true})};
+try{stop=F.onSnapshot(F.collection(db,"users"),{includeMetadataChanges:true},snap=>{
+if(mine!==run)return;
+try{
+if(snap.metadata.fromCache){if(live)status("Connection lost. The users shown may be out of date.",{account,retry:true});return}
+live=true;clearTimeout(timer);
+setUsers(snap.docs.map(toUser));
+if(firstUsers){firstUsers=false;watchPending();const a=stopPending,b=watchLive();stopPending=()=>{a();b()}}
+status(snap.empty?"Successfully connected. No users found.":"Successfully connected. Users loaded: "+snap.docs.length,{account,ready:true});
+}catch(e){console.error(e);failed(e)}
+},failed)}catch(e){failed(e)}
+}
+let answered=false;
+const authTimer=setTimeout(()=>{if(!answered)status("Authentication error: Firebase did not report a sign-in state. Check your connection, allow cookies and site data, then tap Try again.",{retry:true})},15000);
+const authFailed=e=>{answered=true;clearTimeout(authTimer);status(authError(e),{retry:true})};
+try{A.onAuthStateChanged(auth,user=>{answered=true;clearTimeout(authTimer);onUser(user)},authFailed)}catch(e){authFailed(e)}
+}
+connect().catch(e=>{console.error(e);status("Not connected: unexpected error. ("+code(e)+")",{retry:true})});
+</script>
+</body></html>
